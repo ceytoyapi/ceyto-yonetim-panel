@@ -317,3 +317,146 @@ html[data-theme="dark"] .cy-eski-uyari, html[data-theme="dark"] .cy-eski-satir {
 /* ada dokunma alanı: görünüm değişmeden 44 px */
 .cy-satir-ad { display: inline-block; padding: 12px 0; margin: -12px 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; white-space: nowrap; }
 .ai-devir-meta .cy-satir-ad { white-space: normal; }
+
+/* ---- 50-pencere.css ---- */
+/* =====================================================================
+   Güncelleme 26 — açılır pencereler: her zaman en üst katmanda, ortalı, başlık sabit
+   ===================================================================== */
+/* Asıl neden: sayfa içeriğinin giriş animasyonu bitince de "etkin" kalıyordu (fill: both);
+   bu, içerideki sabit konumlu öğeleri sayfa kutusuna hapsediyordu. Animasyon aynı, yalnız bittiğinde iz bırakmıyor. */
+.main.anim-in > * { animation-fill-mode: backwards; }
+
+.overlay { position: fixed; inset: 0; z-index: 1000; display: flex; justify-content: center; align-items: center; padding: 16px; background: rgba(8, 12, 20, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.toasts { z-index: 1100; }
+.modal { display: flex; flex-direction: column; width: 100%; max-height: 85vh; max-height: 85dvh; padding: 0; overflow: hidden; }
+.modal::before { flex-shrink: 0; margin: 8px auto 0; }
+.modal .modal-head { position: static; top: auto; flex-shrink: 0; margin: 0; padding: 16px 16px 12px 20px; gap: 12px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.modal .modal-head h2 { margin: 0; min-width: 0; font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
+.modal .modal-head .btn.icon { flex-shrink: 0; width: 44px; min-width: 44px; min-height: 44px; }
+.modal .modal-govde { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 16px 20px 20px; }
+.modal .modal-foot { flex-shrink: 0; margin: 0; padding: 12px 20px calc(12px + var(--safe-b, 0px)); border-top: 1px solid var(--border); background: var(--surface); }
+.cmd-overlay { z-index: 1000; }
+
+/* Telefon: alttan açılan, tam genişlik pencere */
+@media (max-width: 699px) {
+  .overlay { align-items: flex-end; padding: 0; }
+  .modal { max-width: none; border-radius: 18px 18px 0 0; }
+  .modal .modal-head { padding: 8px 8px 10px 16px; }
+  .modal .modal-govde { padding: 14px 16px 18px; }
+  .modal .modal-foot { padding: 10px 16px calc(10px + var(--safe-b, 0px)); }
+  .modal .modal-govde:last-child { padding-bottom: calc(18px + var(--safe-b, 0px)); }
+}
+
+/* Müşteri geçmişi çekmecesi de en üst katmanda */
+.cy-cekmece-arka { z-index: 1000; }
+
+@media (prefers-reduced-motion: reduce) { .overlay, .modal, .cmd-overlay, .cmd { animation: none !important; } }
+
+/* ---- 60-tasarim.css ---- */
+/* =====================================================================
+   Güncelleme 27 — yardım, renk düzeni, sade görünüm (yalnız görünüm)
+   Yazı boyutları: 13 · 15 · 18 · 24 px   Boşluklar: 8 px'in katları
+   Renkler: kırmızı = acil · turuncu = sizi bekleyen · mavi = bilgi · gri = nötr (yeşil yalnız "Karşıla")
+   ===================================================================== */
+
+/* ---------- Yazı ve boşluk düzeni */
+h1, .ai-head h1 { font-size: 24px; }
+.card-title { font-size: 13px; }
+.xs { font-size: 13px; }
+.btn { font-size: 15px; }
+.ai-head { margin-bottom: 16px; }
+.ai-head p.muted { font-size: 15px; }
+
+/* ---------- Daha az gölge ve çizgi */
+.ai-card { box-shadow: none; }
+.ai-kutu { border-left-color: transparent; border-right-color: transparent; border-bottom-color: transparent; }
+html[data-theme="dark"] .ai-kutu { border-color: var(--border); }
+
+/* ---------- Etiketler: 4 renk */
+.tag, .ai-card .ai-tags .tag { font-size: 13px; letter-spacing: .01em; }
+.tag.amber, .tag.teal, .tag.purple, .tag.navy { background: var(--blue-bg); color: var(--blue); }
+.tag.amber { background: var(--orange-bg); color: var(--orange); }
+html[data-theme="dark"] .tag.amber { background: var(--orange-bg); color: var(--orange); }
+
+/* ---------- Kutular: Dönüş yap turuncu · Hazırla mavi · Karşıla yeşil */
+.ai-kutu.green, .ai-counter.green, .ai-sonuc.green { --kutu: #15803d; }
+.cy-eylem2 .btn.tick.cy-tik-kucuk.green { color: #15803d; }
+html[data-theme="dark"] .cy-eylem2 .btn.tick.cy-tik-kucuk.green { color: #4ade80; }
+html[data-theme="dark"] .ai-kutu.green, html[data-theme="dark"] .ai-counter.green { --kutu: #22c55e; }
+
+/* ---------- İkincil işlemler daha sönük (ana düğme öne çıksın) */
+.cy-eylem2 .btn.ghost, .cy-eylem2 .btn.ai-ustlen { background: transparent; border: 1px solid transparent; color: var(--muted); font-weight: 600; box-shadow: none; }
+.cy-eylem2 .btn.ghost:hover, .cy-eylem2 .btn.ai-ustlen:hover { background: var(--surface-2); color: var(--text); }
+.cy-eylem2 .btn.cy-ara, .cy-eylem2 .btn.cy-yaz { background: transparent; border: 1px solid var(--border); color: var(--muted); font-weight: 600; }
+
+/* ---------- Basınca küçük tepki, yumuşak geçişler (150-200 ms) */
+.ai-counter, .cy-serit-p, .cy-soru > span, .chip, .ai-urun, .ai-kisi { transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, box-shadow .2s ease; }
+.ai-counter:active, button.cy-serit-p:active, .chip:active, .ai-urun:active { transform: scale(.97); }
+
+/* ---------- Sayfa başlığındaki "?" */
+.cy-h1 { gap: 4px; }
+.cy-soru { display: inline-grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; margin: -8px 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; vertical-align: middle; -webkit-tap-highlight-color: transparent; }
+.cy-soru > span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--border-2); background: var(--surface); color: var(--accent); font-family: inherit; font-size: 15px; font-weight: 800; line-height: 1; letter-spacing: 0; }
+.cy-soru:hover > span, .cy-soru[aria-expanded="true"] > span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cy-soru:active > span { transform: scale(.92); }
+.cy-soru:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+
+.cy-balon { position: fixed; z-index: 1050; box-sizing: border-box; padding: 16px; border-radius: 12px; border: 1px solid var(--border-2); background: var(--surface); color: var(--text); box-shadow: 0 12px 32px rgba(15, 23, 42, .18); font-size: 15px; line-height: 1.5; font-weight: 400; letter-spacing: 0; animation: cyBalon .16s ease-out both; }
+.cy-balon p { margin: 0; }
+.cy-balon::before { content: ""; position: absolute; top: -7px; left: clamp(12px, calc(var(--ok) - 6px), calc(100% - 24px)); width: 12px; height: 12px; background: inherit; border-left: 1px solid var(--border-2); border-top: 1px solid var(--border-2); transform: rotate(45deg); }
+.cy-balon.yukari::before { top: auto; bottom: -7px; transform: rotate(225deg); }
+.cy-balon-bag { display: inline-flex; align-items: center; min-height: 44px; margin: 8px 0 -8px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+.cy-balon-bag:hover { text-decoration: underline; }
+html[data-theme="dark"] .cy-balon { box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
+@keyframes cyBalon { from { opacity: 0; transform: translateY(-4px); } }
+
+/* ---------- "Bu sayfada ne var?" şeridi */
+.cy-ilk { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 16px; padding: 16px; border-radius: 12px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); animation: cyIlk .2s ease-out both; }
+.cy-ilk-ic { font-size: 20px; line-height: 1.2; }
+.cy-ilk-govde { flex: 1; min-width: 0; }
+.cy-ilk-govde b { display: block; font-size: 15px; }
+.cy-ilk-govde p { margin: 4px 0 8px; font-size: 15px; line-height: 1.5; }
+.cy-ilk-dug { display: flex; flex-wrap: wrap; gap: 8px; }
+.cy-ilk-dug .btn { min-height: 44px; padding: 0 16px; }
+.cy-ilk-dug .btn.ghost { color: var(--muted); }
+@keyframes cyIlk { from { opacity: 0; transform: translateY(-4px); } }
+
+/* ---------- İşler: durum şeridi */
+.cy-serit { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.cy-serit-p { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 15px; white-space: nowrap; }
+.cy-serit-p b { font-weight: 800; font-variant-numeric: tabular-nums; }
+button.cy-serit-p { cursor: pointer; }
+.cy-serit-p.acil { background: var(--red-bg); border-color: transparent; color: var(--red); }
+.cy-serit-p.geri { background: var(--orange-bg); border-color: transparent; color: var(--orange); }
+.cy-serit-p.gec { border-color: color-mix(in srgb, var(--red) 45%, transparent); color: var(--red); }
+.cy-serit-p.toplam { color: var(--muted); background: transparent; }
+.cy-serit-p.sakin { color: var(--muted); }
+button.cy-serit-p:hover { filter: brightness(.97); }
+html[data-theme="dark"] button.cy-serit-p:hover { filter: brightness(1.15); }
+.ai-card.cy-parla { animation: cyParla 1.8s ease-out; }
+@keyframes cyParla { 0%, 55% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* ---------- Düğme ipucu (üzerine gelince / basılı tutunca) */
+[data-ipucu] { -webkit-touch-callout: none; }
+.cy-ipucu-balon { position: fixed; z-index: 1200; width: max-content; box-sizing: border-box; padding: 8px 12px; border-radius: 8px; background: #111827; color: #fff; font-size: 13px; line-height: 1.4; font-weight: 500; letter-spacing: 0; text-align: center; pointer-events: none; box-shadow: 0 6px 18px rgba(0, 0, 0, .22); transform: translateX(-50%); animation: cyIpucu .15s ease-out both; }
+.cy-ipucu-balon::after { content: ""; position: absolute; left: clamp(8px, calc(50% + var(--ok) - 5px), calc(100% - 18px)); width: 10px; height: 10px; background: inherit; transform: rotate(45deg); }
+.cy-ipucu-balon.ustte::after { bottom: -4px; }
+.cy-ipucu-balon.altta::after { top: -4px; }
+html[data-theme="dark"] .cy-ipucu-balon { background: #e5e7eb; color: #111827; }
+@keyframes cyIpucu { from { opacity: 0; transform: translate(-50%, 3px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ---------- Asistan ayarları: Günlük + kırmızı çerçeveli Dikkat */
+.cy-dikkat { margin-top: 24px; padding: 16px; border: 2px solid var(--red); border-radius: 16px; background: color-mix(in srgb, var(--red-bg) 45%, transparent); }
+.cy-dikkat-bas h2 { margin: 0 0 4px; font-size: 18px; color: var(--red); }
+.cy-dikkat-bas p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
+.cy-dikkat .card { background: var(--surface); }
+@media (max-width: 699px) { .cy-dikkat { padding: 12px; border-radius: 14px; } }
+
+/* ---------- Hareket istemeyenler için */
+@media (prefers-reduced-motion: reduce) {
+  .cy-balon, .cy-ilk, .cy-ipucu-balon, .ai-card.cy-parla { animation: none !important; }
+  .cy-ipucu-balon { transform: translateX(-50%); }
+  .ai-counter, .cy-serit-p, .cy-soru > span, .chip, .ai-urun, .ai-kisi { transition: none; }
+}
+.ai-col > .card + .card { margin-top: 0; }
+.ai-yeniden, .ai-msg .who, .ai-msg .zaman, .ai-msg time { font-size: 13px; }
