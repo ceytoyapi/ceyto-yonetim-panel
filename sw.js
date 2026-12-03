@@ -1,6 +1,6 @@
 // Ceyto Panel — hafif servis çalışanı. Sadece uygulama kabuğunu önbelleğe alır;
 // veri istekleri (Supabase) her zaman ağdan gider.
-const CACHE = "ceyto-shell-v15";
+const CACHE = "ceyto-shell-v17";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
@@ -32,12 +32,12 @@ self.addEventListener("push", (e) => {
     icon: new URL("icon-v4-192.png", self.registration.scope).href,
     badge: new URL("icon-v4-192.png", self.registration.scope).href,
     tag: data.tag || undefined,
-    renotify: !!data.tag,                                   // aynı iş yeniden gelirse (tekrar) tekrar uyarsın
+    renotify: !!data.tag && !data.sessiz,                                   // aynı iş yeniden gelirse (tekrar) tekrar uyarsın
     requireInteraction: !!data.requireInteraction,          // acil / tekrar: kullanıcı kapatana kadar dursun
-    silent: false,
+    silent: !!data.sessiz,
     timestamp: Date.now(),
     data: { url: data.url || "#/", tip: data.tip || "" },
-    vibrate: Array.isArray(data.vibrate) && data.vibrate.length ? data.vibrate : acil ? [300, 120, 300, 120, 300, 120, 700] : [80, 40, 80],
+    vibrate: data.sessiz ? [] : Array.isArray(data.vibrate) && data.vibrate.length ? data.vibrate : acil ? [300, 120, 300, 120, 300, 120, 700] : [80, 40, 80],
   };
   if (data.tip === "yeni" || data.tip === "tekrar") opts.actions = [{ action: "ac", title: "Aç" }];
   e.waitUntil((async () => {

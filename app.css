@@ -460,3 +460,109 @@ html[data-theme="dark"] .cy-ipucu-balon { background: #e5e7eb; color: #111827; }
 }
 .ai-col > .card + .card { margin-top: 0; }
 .ai-yeniden, .ai-msg .who, .ai-msg .zaman, .ai-msg time { font-size: 13px; }
+
+/* ---- 70-gorsel.css ---- */
+/* =====================================================================
+   Güncelleme 28 — ürün kartı görselleri · "Asistan bu sohbette" anahtarı
+   ===================================================================== */
+
+/* ---------- Müşteriye gönderilecek görseller */
+.cy-gorseller { margin: 16px 0; padding: 16px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+.cy-gorseller-ad { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cy-gorseller-say { font-size: 13px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.cy-gorseller-ipucu { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.cy-gorsel-liste { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.cy-gorsel { display: grid; grid-template-columns: 44px 24px 64px minmax(0, 1fr) 44px; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease; }
+.cy-gorsel.tasiniyor { border-color: var(--accent); box-shadow: 0 8px 24px rgba(15, 23, 42, .16); transform: scale(1.01); position: relative; z-index: 2; }
+.cy-gorsel-tut { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.cy-gorsel-tut:hover { background: var(--surface-2); color: var(--text); }
+.cy-gorsel.tasiniyor .cy-gorsel-tut { cursor: grabbing; color: var(--accent); }
+.cy-gorsel-tut:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.cy-gorsel-sira { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-3); color: var(--text); font-size: 13px; font-weight: 800; }
+.cy-gorsel:nth-child(-n+3) .cy-gorsel-sira { background: var(--accent); color: #fff; }
+.cy-gorsel-resim { display: block; width: 64px; height: 64px; border-radius: 8px; overflow: hidden; background: var(--surface-3); }
+.cy-gorsel-resim img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+.cy-gorsel-orta { min-width: 0; display: grid; gap: 4px; }
+.cy-gorsel-orta .input { min-height: 44px; font-size: 15px; }
+.cy-gorsel-nereye { display: flex; flex-wrap: wrap; gap: 4px; min-height: 0; }
+.cy-gorsel-rozet { white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--green, #166534); background: var(--green-bg, #dcfce7); border-radius: 6px; padding: 1px 8px; }
+.cy-gorsel-rozet.tel { color: var(--blue); background: var(--blue-bg); }
+.cy-gorsel-sil { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
+.cy-gorsel-sil:hover { background: var(--red-bg); color: var(--red); }
+.cy-gorsel-bos { margin-top: 12px; padding: 16px; border: 1.5px dashed var(--border-2); border-radius: 12px; text-align: center; font-size: 15px; color: var(--muted); }
+.cy-gorsel-yukleniyor { margin-top: 8px; padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 15px; font-weight: 600; }
+.cy-gorsel-hata { margin-top: 8px; padding: 12px 16px; border-radius: 12px; background: var(--red-bg); color: var(--red); font-size: 13px; line-height: 1.5; font-weight: 600; }
+.cy-gorseller-alt { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px; }
+.cy-gorseller-alt .btn { min-height: 44px; }
+.cy-gorseller-kural { font-size: 13px; color: var(--muted); }
+@media (max-width: 520px) {
+  .cy-gorseller { padding: 12px; margin-left: -4px; margin-right: -4px; }
+  .cy-gorsel { grid-template-columns: 40px 56px minmax(0, 1fr) 40px; grid-template-areas: "tut resim nereye sil" "giris giris giris giris"; gap: 8px; padding: 8px; }
+  .cy-gorsel-tut { grid-area: tut; width: 40px; }
+  .cy-gorsel-sira { display: none; }
+  .cy-gorsel-resim { grid-area: resim; width: 56px; height: 56px; }
+  .cy-gorsel-orta { display: contents; }
+  .cy-gorsel-orta .input { grid-area: giris; }
+  .cy-gorsel-nereye { grid-area: nereye; align-self: center; }
+  .cy-gorsel-sil { grid-area: sil; width: 40px; }
+}
+
+/* ---------- Sohbet: "Asistan bu sohbette: Açık / Kapalı" */
+.cy-anahtar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 8px 0; padding: 12px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.cy-anahtar.kapali { background: var(--orange-bg); border-color: color-mix(in srgb, var(--orange) 35%, transparent); }
+.cy-anahtar-metin { display: grid; gap: 2px; min-width: 0; flex: 1 1 220px; }
+.cy-anahtar-ad { font-size: 15px; font-weight: 700; }
+.cy-anahtar-aciklama { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.cy-anahtar.kapali .cy-anahtar-aciklama { color: var(--text); }
+.cy-anahtar-sec { display: inline-flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surface-3); flex-shrink: 0; }
+.cy-anahtar-sec button { min-width: 88px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .15s ease, color .15s ease, box-shadow .15s ease; }
+.cy-anahtar-sec button.on { background: var(--surface); color: var(--green, #166534); box-shadow: 0 1px 3px rgba(15, 23, 42, .15); }
+.cy-anahtar-sec button.on.kapali { background: #c2410c; color: #fff; }
+.cy-anahtar-sec button:disabled { cursor: progress; }
+.cy-anahtar-sec button:not(.on):hover { color: var(--text); }
+.cy-anahtar-sec button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+html[data-theme="dark"] .cy-anahtar-sec button.on { background: var(--surface-2); color: #4ade80; }
+html[data-theme="dark"] .cy-anahtar-sec button.on.kapali { background: #ea580c; color: #fff; }
+@media (max-width: 520px) {
+  .cy-anahtar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ad sec" "aciklama aciklama"; align-items: center; gap: 8px; padding: 8px 12px; }
+  .cy-anahtar-metin { display: contents; }
+  .cy-anahtar-ad { grid-area: ad; }
+  .cy-anahtar-aciklama { grid-area: aciklama; }
+  .cy-anahtar-sec { grid-area: sec; }
+  .cy-anahtar-sec button { min-width: 72px; padding: 0 12px; }
+}
+
+/* Konuşmalar listesi: "Asistan kapalı" etiketi */
+.ai-kdurum.cy-kapali { background: var(--orange-bg); color: var(--orange); }
+.ai-kdurum.cy-kapali + .ai-kdurum, .ai-kdurum + .ai-kdurum.cy-kapali { margin-left: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .cy-gorsel, .cy-anahtar-sec button { transition: none; } .cy-gorsel.tasiniyor { transform: none; } }
+
+/* ---- 80-bildirim.css ---- */
+/* =====================================================================
+   Güncelleme 29 — "Bildirimler" ayarı
+   ===================================================================== */
+.cy-bildirim-not { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.cy-bildirim-sec { display: grid; gap: 8px; }
+.cy-bildirim-sik { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 44px; padding: 12px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.cy-bildirim-sik:hover { border-color: var(--border-2); }
+.cy-bildirim-sik.on { border-color: var(--accent); background: var(--accent-soft); }
+.cy-bildirim-sik:disabled { cursor: progress; }
+.cy-bildirim-sik:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cy-bildirim-nokta { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; border: 2px solid var(--border-2); background: var(--surface); }
+.cy-bildirim-sik.on .cy-bildirim-nokta { border-color: var(--accent); box-shadow: inset 0 0 0 4px var(--surface); background: var(--accent); }
+.cy-bildirim-yazi { display: grid; gap: 2px; min-width: 0; }
+.cy-bildirim-yazi b { font-size: 15px; }
+.cy-bildirim-yazi > span { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.cy-bildirim-onerilen { font-weight: 600; color: var(--muted); font-size: 13px; }
+.cy-bildirim-gece { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--surface-2); cursor: pointer; }
+input.cy-anahtar-kutu[type="checkbox"] { appearance: none; -webkit-appearance: none; flex-shrink: 0; position: relative; width: 52px; height: 32px; margin: 6px 0; border-radius: 999px; background: var(--border-2); cursor: pointer; transition: background .15s ease; }
+input.cy-anahtar-kutu[type="checkbox"]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .15s ease; }
+input.cy-anahtar-kutu[type="checkbox"]:checked { background: var(--accent); }
+input.cy-anahtar-kutu[type="checkbox"]:checked::after { transform: translateX(20px); }
+input.cy-anahtar-kutu[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input.cy-anahtar-kutu[type="checkbox"]:disabled { opacity: .6; cursor: progress; }
+.cy-bildirim-kural { margin-top: 12px; font-size: 13px; line-height: 1.5; }
+.cy-bildirim-kural summary { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.cy-bildirim-kural ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .cy-bildirim-sik, input.cy-anahtar-kutu[type="checkbox"], input.cy-anahtar-kutu[type="checkbox"]::after { transition: none; } }
