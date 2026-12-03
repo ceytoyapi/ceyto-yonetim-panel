@@ -566,3 +566,46 @@ input.cy-anahtar-kutu[type="checkbox"]:disabled { opacity: .6; cursor: progress;
 .cy-bildirim-kural summary { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--accent); cursor: pointer; }
 .cy-bildirim-kural ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .cy-bildirim-sik, input.cy-anahtar-kutu[type="checkbox"], input.cy-anahtar-kutu[type="checkbox"]::after { transition: none; } }
+
+/* ---- 90-odeme.css ---- */
+/* =====================================================================
+   Güncelleme 30 — Ödeme ve Kargo
+   ===================================================================== */
+.cy-ayar-sekme { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 16px; border-radius: 12px; background: var(--surface-3); max-width: 100%; }
+.cy-ayar-sekme a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 9px; color: var(--muted); font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .15s ease, color .15s ease; }
+.cy-ayar-sekme a:hover { color: var(--text); }
+.cy-ayar-sekme a.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(15, 23, 42, .12); }
+.cy-ayar-sekme a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (max-width: 520px) { .cy-ayar-sekme { display: flex; } .cy-ayar-sekme a { flex: 1; padding: 0 8px; min-height: 44px; } }
+
+.cy-ok { padding-bottom: 96px; }
+.cy-ok-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .cy-ok-grid { grid-template-columns: minmax(0, 1fr); } }
+.cy-ok-ipucu { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.cy-ok-secenekler { display: grid; gap: 8px; }
+.cy-ok-secenek { display: grid; gap: 8px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); transition: border-color .15s ease, background .15s ease; }
+.cy-ok-secenek.on { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-soft); }
+.cy-ok-secenek-bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.cy-ok-secenek-bas label { flex: 1; cursor: pointer; font-size: 15px; }
+.cy-ok-secenek-bas > .input { flex: 1; min-height: 44px; }
+.cy-ok-secenek > .input { min-height: 44px; font-size: 15px; }
+.cy-ok-secenek:not(.on) > .input { opacity: .75; }
+.cy-ok-iban-girdi { font-size: 17px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.cy-ok-iban-alan.hatali .input { border-color: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 18%, transparent); }
+.cy-ok-iban-durum { min-height: 20px; margin-top: 4px; font-size: 13px; font-weight: 600; }
+.cy-ok-iban-durum .ok-text { color: var(--green, #166534); }
+.cy-ok-iban-durum .danger-text { color: var(--red); }
+.cy-ok-iz { margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--surface-2); font-size: 13px; line-height: 1.6; color: var(--muted); }
+.cy-ok-iz b { color: var(--text); font-weight: 600; }
+.cy-ok-onizleme-bas { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.cy-ok-onizleme-bas .card-title { margin: 0; }
+.cy-ok-onizleme-bas .btn { min-height: 40px; }
+.cy-ok-iban { margin-bottom: 8px; font-size: 15px; }
+.cy-ok-iban .tag.green { background: var(--green-bg, #dcfce7); color: var(--green, #166534); }
+.cy-ok-blok { margin: 0; padding: 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 360px; overflow: auto; }
+.cy-ok-tamam { border-color: color-mix(in srgb, var(--green, #166534) 35%, transparent); }
+.cy-ok > .error, .cy-ok > .notice { margin-bottom: 16px; }
+.cy-ok-onay { display: grid; gap: 4px; margin-top: 8px; padding: 12px; border-radius: 10px; background: var(--surface-2); font-size: 15px; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .cy-ok-iban-girdi { font-size: 15px; letter-spacing: 0; } }
+.cy-gorsel-bilgi { margin-top: 8px; padding: 12px 16px; border-radius: 12px; background: var(--blue-bg); color: var(--blue); font-size: 13px; line-height: 1.5; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .cy-ayar-sekme a, .cy-ok-secenek { transition: none; } }
