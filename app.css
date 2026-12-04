@@ -609,3 +609,38 @@ input.cy-anahtar-kutu[type="checkbox"]:disabled { opacity: .6; cursor: progress;
 @media (max-width: 520px) { .cy-ok-iban-girdi { font-size: 15px; letter-spacing: 0; } }
 .cy-gorsel-bilgi { margin-top: 8px; padding: 12px 16px; border-radius: 12px; background: var(--blue-bg); color: var(--blue); font-size: 13px; line-height: 1.5; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .cy-ayar-sekme a, .cy-ok-secenek { transition: none; } }
+
+/* ---- 95-video.css ---- */
+/* =====================================================================
+   Güncelleme 31 — fotoğraf çeşitleri · müşteriye gönderilecek video
+   ===================================================================== */
+.cy-gorseller-ipucu + .cy-gorseller-ipucu { margin-top: 2px; }
+.cy-gorsel-etiket { font-size: 13px; font-weight: 700; color: var(--muted); }
+.cy-gorsel-cesitler { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0; }
+.cy-cesit-cip { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border-2); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.cy-cesit-cip:hover { border-color: var(--accent); color: var(--accent); }
+.cy-cesit-cip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cy-gorsel-rozet.uyari { color: var(--orange); background: var(--orange-bg); white-space: normal; }
+.cy-gorsel:first-child { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+
+.cy-videolar { margin-top: 0; }
+.cy-video-liste { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.cy-video { display: grid; grid-template-columns: 120px minmax(0, 1fr) 44px; gap: 12px; align-items: center; padding: 8px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.cy-video-on { width: 120px; height: 80px; border-radius: 8px; background: #000; object-fit: cover; }
+@media (max-width: 520px) {
+  .cy-video { grid-template-columns: minmax(0, 1fr) 40px; grid-template-areas: "on sil" "orta orta"; }
+  .cy-video-on { grid-area: on; width: 100%; height: 160px; }
+  .cy-video .cy-gorsel-orta { grid-area: orta; display: grid; }
+  .cy-video .cy-gorsel-sil { grid-area: sil; align-self: start; }
+  .cy-gorsel { grid-template-areas: "tut resim nereye sil" "etiket etiket etiket etiket" "giris giris giris giris" "cip cip cip cip"; }
+  .cy-gorsel .cy-gorsel-etiket { grid-area: etiket; }
+  .cy-gorsel .cy-gorsel-cesitler { grid-area: cip; }
+}
+.cy-video-bos { margin-top: 12px; padding: 16px; border: 1.5px dashed var(--border-2); border-radius: 12px; text-align: center; font-size: 15px; color: var(--muted); }
+.cy-video-yukleniyor { margin-top: 8px; padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 15px; font-weight: 600; }
+.cy-video-hata { margin-top: 8px; padding: 12px 16px; border-radius: 12px; background: var(--red-bg); color: var(--red); font-size: 13px; line-height: 1.5; font-weight: 600; }
+.cy-video-bilgi { margin-top: 8px; padding: 12px 16px; border-radius: 12px; background: var(--blue-bg); color: var(--blue); font-size: 13px; line-height: 1.5; font-weight: 600; }
+/* telefonda: video satırının içi kendi düzeninde; uzun çeşit rozeti alt satıra geçsin */
+.cy-video .cy-gorsel-orta > * { grid-area: auto; }
+.cy-gorsel-nereye { min-width: 0; }
+.cy-gorsel-rozet.tel, .cy-gorsel-rozet.uyari { white-space: normal; overflow-wrap: anywhere; }
