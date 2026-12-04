@@ -644,3 +644,61 @@ input.cy-anahtar-kutu[type="checkbox"]:disabled { opacity: .6; cursor: progress;
 .cy-video .cy-gorsel-orta > * { grid-area: auto; }
 .cy-gorsel-nereye { min-width: 0; }
 .cy-gorsel-rozet.tel, .cy-gorsel-rozet.uyari { white-space: normal; overflow-wrap: anywhere; }
+
+/* ---- 96-siparis.css ---- */
+/* ---- Güncelleme 32: işten sipariş + toplu fiyat ---- */
+.cy-isten { border-left: 4px solid var(--primary, #2563eb); }
+.cy-isten-bas { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.cy-isten-is { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; }
+.cy-isten-bilgi { display: grid; gap: 4px; font-size: 14px; margin-bottom: 8px; overflow-wrap: anywhere; }
+.cy-isten-not { background: var(--surface-2, #f4f6fa); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px; }
+.cy-isten-baslik { font-weight: 700; font-size: 14px; margin: 6px 0; }
+.cy-isten-urun { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); }
+.cy-isten-urun .btn { min-height: 40px; flex: 0 0 auto; }
+.cy-isten-ipucu { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.cy-siparis-dugme { gap: 6px; }
+.cy-eylem2 .cy-siparis-dugme { flex-basis: 100%; }
+.cy-eylem2 .cy-siparis-dugme:not(.bagli) { background: var(--primary, #2563eb); color: #fff; border-color: transparent; }
+.cy-siparis-is { padding: 6px 14px; }
+.cy-siparis-is-satir { display: flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; min-width: 0; }
+.cy-siparis-is-satir + .cy-siparis-is-satir { border-top: 1px solid var(--border); }
+
+.cy-tf .ai-head, .ai-head:has(.cy-tf-giris) { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cy-tf-giris { gap: 6px; min-height: 44px; flex: 0 0 auto; }
+.cy-tf { padding-bottom: 90px; }
+.cy-tf-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.cy-tf-grid .card, .cy-tf-onizleme, .cy-tf-gecmis { margin-bottom: 14px; }
+.cy-tf-grid > .card { margin-top: 0; }
+.cy-tf .chips { margin: 8px 0; flex-wrap: wrap; }
+.cy-tf-secim { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0; }
+.cy-tf-secim .check { min-height: 40px; }
+.cy-tf-liste { max-height: 360px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
+.cy-tf-kart { display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 48px; cursor: pointer; border-bottom: 1px solid var(--border); }
+.cy-tf-kart:last-child { border-bottom: 0; }
+.cy-tf-kart.on { background: var(--primary-soft, #eef4ff); }
+.cy-tf-kart input { width: 20px; height: 20px; flex: 0 0 auto; }
+.cy-tf-kart .grow { display: flex; flex-direction: column; }
+.cy-tf .segment { display: flex; flex-wrap: wrap; }
+.cy-tf .segment button { min-height: 44px; flex: 1 1 auto; }
+.cy-tf-islem { margin-bottom: 12px; }
+.cy-tf-deger { max-width: 180px; font-size: 18px; }
+.cy-tf-alanlar { display: flex; flex-wrap: wrap; gap: 6px; }
+.cy-tf-alanlar .chip { min-height: 40px; }
+.cy-tf-ozet { font-size: 15px; margin-bottom: 10px; }
+.cy-tf-tablo { display: grid; gap: 10px; }
+.cy-tf-blok { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.cy-tf-blok-ad { font-weight: 700; margin-bottom: 4px; overflow-wrap: anywhere; }
+.cy-tf-satir { display: grid; grid-template-columns: minmax(90px, 0.6fr) minmax(0, 2fr); gap: 4px 12px; padding: 6px 0; border-top: 1px dashed var(--border); font-size: 14px; }
+.cy-tf-cesit { color: var(--muted); overflow-wrap: anywhere; }
+.cy-tf-deg { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.cy-tf-deg s { color: var(--muted); }
+.cy-tf-g { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.cy-tf-g:first-of-type { border-top: 0; }
+.cy-tf-g.geri { opacity: .65; }
+.cy-tf-g .btn { min-height: 44px; flex: 0 0 auto; }
+@media (max-width: 760px) {
+  .cy-tf-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cy-tf-satir { grid-template-columns: minmax(0, 1fr); }
+  .cy-tf-liste { max-height: 300px; }
+  .ai-head:has(.cy-tf-giris) .cy-tf-giris { width: 100%; justify-content: center; }
+}
