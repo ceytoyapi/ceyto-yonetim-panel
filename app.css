@@ -762,3 +762,9 @@ input.cy-anahtar-kutu[type="checkbox"]:disabled { opacity: .6; cursor: progress;
   .cy-hs-d { min-height: 56px; }
   .cy-hs-tarih-satir .input { flex: 1 1 100%; }
 }
+.cy-sil-uyari { margin: 8px 0 4px; padding: 8px 10px; border-radius: 10px; background: var(--orange-bg, #fff7ed); color: var(--orange, #c2410c); font-size: 13.5px; font-weight: 600; }
+
+/* Güncelleme 34: arama kutusunun altındaki süzgeç hapları üst kenara yapışmasın, gölgeleri kesilmesin */
+.searchbar + .chips, .ai-kon-liste > .chips { margin-top: 10px; margin-bottom: 8px; padding: 6px 4px 10px; gap: 10px; scroll-padding-inline: 4px; }
+.ai-kon-liste > .chips .chip { min-height: 40px; padding: 8px 16px; }
+.ai-kon-liste > .cy-kon-secim { margin-top: 0; }
